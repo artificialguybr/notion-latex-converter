@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaTeX to Notion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">∑</div>
+        <span class="title">LaTeX to Notion</span>
+      </div>
+      <span class="version">v2.0</span>
+    </header>
+
+    <main class="main">
+      <div class="status" id="status">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-text" id="statusText">Loading...</span>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-label">
+          <span class="toggle-title">Auto-Convert on Paste</span>
+          <span class="toggle-desc">Convert LaTeX automatically when you paste</span>
+        </div>
+        <div class="toggle-switch" id="autoToggle"></div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-primary" id="convertAll">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+          Convert All
+        </button>
+
+        <button class="btn btn-secondary" id="convertClipboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+          From Clipboard
+        </button>
+
+        <button class="btn btn-undo" id="undoBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
+          Undo
+        </button>
+      </div>
+
+      <details class="settings">
+        <summary>Settings</summary>
+        <div class="settings-content">
+          <div class="setting-row">
+            <label>Hover-to-Convert</label>
+            <select id="hoverSetting"><option value="true">On</option><option value="false">Off</option></select>
+          </div>
+          <div class="setting-row">
+            <label>Notifications</label>
+            <select id="toastSetting"><option value="true">On</option><option value="false">Off</option></select>
+          </div>
+        </div>
+      </details>
+
+      <div class="shortcuts">
+        <h3>Shortcuts</h3>
+        <div class="shortcut"><kbd>Ctrl+Shift+M</kbd><span>Convert all</span></div>
+        <div class="shortcut"><kbd>Ctrl+Shift+A</kbd><span>Toggle auto</span></div>
+        <div class="shortcut"><kbd>Ctrl+Shift+Z</kbd><span>Undo</span></div>
+      </div>
+
+      <details class="formats">
+        <summary>Supported Formats</summary>
+        <div class="formats-list">
+          <div class="format"><code>$$...$$</code><span>block</span></div>
+          <div class="format"><code>\[...\]</code><span>block</span></div>
+          <div class="format"><code>\begin{equation}</code><span>block</span></div>
+          <div class="format"><code>$...$</code><span>inline</span></div>
+          <div class="format"><code>\(...\)</code><span>inline</span></div>
+        </div>
+      </details>
+    </main>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
